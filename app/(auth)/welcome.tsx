@@ -4,7 +4,6 @@ import { useTheme } from '@/components/ThemeProvider';
 import { spacing, typography } from '@/constants/theme';
 import { t } from '@/i18n';
 import { Button } from '@/components/ui/Button';
-import Animated, { FadeInUp } from 'react-native-reanimated';
 
 export default function WelcomeScreen() {
   const { colors } = useTheme();
@@ -13,29 +12,26 @@ export default function WelcomeScreen() {
   return (
     <View style={[styles.container, { backgroundColor: colors.bg }]}>
       <View style={styles.content}>
-        <Animated.View 
-          entering={FadeInUp.duration(600).delay(100)}
+        <View
           style={[styles.logoWrap, { backgroundColor: colors.accentSoft }]}
         >
           <Text style={[styles.logoText, { color: colors.accent }]}>S</Text>
-        </Animated.View>
-        
-        <Animated.Text 
-          entering={FadeInUp.duration(600).delay(200)}
+        </View>
+
+        <Text
           style={[styles.title, { color: colors.text }]}
         >
           {t('auth.welcome')}
-        </Animated.Text>
-        
-        <Animated.Text 
-          entering={FadeInUp.duration(600).delay(300)}
+        </Text>
+
+        <Text
           style={[styles.subtitle, { color: colors.textSecondary }]}
         >
           {t('auth.welcomeSubtitle')}
-        </Animated.Text>
+        </Text>
       </View>
-      
-      <Animated.View entering={FadeInUp.duration(600).delay(400)} style={styles.actions}>
+
+      <View style={styles.actions}>
         <Button 
           variant="primary" 
           size="lg" 
@@ -44,14 +40,14 @@ export default function WelcomeScreen() {
         >
           {t('auth.getStarted')}
         </Button>
-        <Button 
-          variant="ghost" 
-          size="lg" 
+        <Button
+          variant="ghost"
+          size="lg"
           onPress={() => router.push('/(auth)/login')}
         >
           {t('auth.signIn')}
         </Button>
-      </Animated.View>
+      </View>
     </View>
   );
 }

@@ -11,7 +11,6 @@ import { useTodayUsage } from '@/hooks/useTodayUsage';
 import { startConversationWithMessage } from '@/services/chat';
 import type { ToolKind } from '@/types';
 import { toast } from '@/store/ui';
-import Animated, { FadeInUp } from 'react-native-reanimated';
 
 export default function ChatHomeScreen() {
   const { colors } = useTheme();
@@ -51,10 +50,7 @@ export default function ChatHomeScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <Animated.View
-          entering={FadeInUp.duration(600).delay(100)}
-          style={styles.center}
-        >
+        <View style={styles.center}>
           <View style={[styles.logoWrap, { backgroundColor: colors.accentSoft }]}>
             <Text style={[styles.logoText, { color: colors.accent }]}>S</Text>
           </View>
@@ -64,7 +60,7 @@ export default function ChatHomeScreen() {
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
             {t('chat.emptySubtitle')}
           </Text>
-        </Animated.View>
+        </View>
         <QuickActions onToolPress={handleTool} />
       </ScrollView>
       <ChatInput onSend={handleSend} onAttach={handleAttach} />
