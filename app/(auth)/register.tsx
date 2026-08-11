@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { db } from '@/lib/instant';
 import { toast } from '@/store/ui';
-import Animated, { FadeIn } from 'react-native-reanimated';
 
 export default function RegisterScreen() {
   const { colors } = useTheme();
@@ -56,7 +55,7 @@ export default function RegisterScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <Animated.View entering={FadeIn.duration(400)}>
+        <View >
           <Text style={[styles.title, { color: colors.text }]}>{t('auth.signUp')}</Text>
           
           <View style={styles.form}>
@@ -101,7 +100,7 @@ export default function RegisterScreen() {
               {t('auth.signIn')}
             </Button>
           </View>
-        </Animated.View>
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );

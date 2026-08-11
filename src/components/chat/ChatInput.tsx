@@ -7,11 +7,6 @@ import { Send, Paperclip, Square } from 'lucide-react-native';
 import { useUIStore } from '@/store/ui';
 import { hapticMedium } from '@/services/haptics';
 import { formatBytes } from '@/lib/time';
-import Animated, { 
-  useSharedValue, 
-  useAnimatedStyle, 
-  withSpring,
-} from 'react-native-reanimated';
 
 interface ChatInputProps {
   onSend: (text: string) => void;
@@ -28,32 +23,22 @@ export function ChatInput({ onSend, onAttach, disabled, isStreaming, onStop }: C
   const inputRef = useRef<TextInput>(null);
   const staged = useUIStore((s) => s.stagedAttachments);
   const unstage = useUIStore((s) => s.unstageAttachment);
-  const sendScale = useSharedValue(1);
 
   const canSend = text.trim().length > 0 && !disabled;
   const showStop = isStreaming && onStop;
 
   const handleSend = () => {
     if (!canSend && !showStop) return;
-    
+
     if (showStop) {
       onStop();
       return;
     }
-    
+
     hapticMedium();
-    sendScale.value = withSpring(0.9, { damping: 10 });
-    setTimeout(() => {
-      sendScale.value = withSpring(1, { damping: 10 });
-    }, 100);
-    
     onSend(text.trim());
     setText('');
   };
-
-  const sendButtonStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: sendScale.value }],
-  }));
 
   const handleContentSizeChange = (event: any) => {
     const newHeight = Math.min(Math.max(40, event.nativeEvent.contentSize.height), 160);
@@ -61,7 +46,7 @@ export function ChatInput({ onSend, onAttach, disabled, isStreaming, onStop }: C
   };
 
   return (
-    <Animated.View style={[styles.container, { backgroundColor: colors.bg, borderTopColor: colors.border }]}>
+    <View style={[styles.container, { backgroundColor: colors.bg, borderTopColor: colors.border }]}>
       {staged.length > 0 && (
         <View style={styles.attachments}>
           {staged.map((file) => (
@@ -125,7 +110,7 @@ export function ChatInput({ onSend, onAttach, disabled, isStreaming, onStop }: C
           disabled={!canSend && !showStop}
           style={styles.iconBtn}
         >
-          <Animated.View style={sendButtonStyle}>
+          <View>
             {showStop ? (
               <View style={[styles.sendBtn, { backgroundColor: colors.danger }]}>
                 <Square size={14} color="#FFF" fill="#FFF" />
@@ -135,10 +120,10 @@ export function ChatInput({ onSend, onAttach, disabled, isStreaming, onStop }: C
                 <Send size={16} color={canSend ? colors.accentContrast : colors.textTertiary} />
               </View>
             )}
-          </Animated.View>
+          </View>
         </Pressable>
       </View>
-    </Animated.View>
+    </View>
   );
 }
 

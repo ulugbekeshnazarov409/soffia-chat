@@ -18,7 +18,6 @@ import { FlashList } from '@shopify/flash-list';
 import { useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
 
 export default function ChatDetailScreen() {
   const { colors } = useTheme();
@@ -64,9 +63,9 @@ export default function ChatDetailScreen() {
 
   const renderItem = useCallback(
     ({ item }: { item: Message }) => (
-      <Animated.View entering={FadeIn.duration(300)}>
+      <View>
         <MessageBubble message={item} />
-      </Animated.View>
+      </View>
     ),
     [],
   );
@@ -105,9 +104,9 @@ export default function ChatDetailScreen() {
         }}
       />
       {isStreaming && (
-        <Animated.View entering={FadeIn.duration(200)}>
+        <View>
           <TypingIndicator />
-        </Animated.View>
+        </View>
       )}
       <ChatInput
         onSend={handleSend}

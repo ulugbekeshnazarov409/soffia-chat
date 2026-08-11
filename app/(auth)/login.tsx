@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { db } from '@/lib/instant';
 import { toast } from '@/store/ui';
-import Animated, { FadeIn } from 'react-native-reanimated';
 
 export default function LoginScreen() {
   const { colors } = useTheme();
@@ -53,7 +52,7 @@ export default function LoginScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <Animated.View entering={FadeIn.duration(400)}>
+        <View >
           <Text style={[styles.title, { color: colors.text }]}>{t('auth.signIn')}</Text>
           
           <View style={styles.form}>
@@ -67,7 +66,7 @@ export default function LoginScreen() {
             />
             
             {step === 'code' && (
-              <Animated.View entering={FadeIn.duration(300)}>
+              <View >
                 <Input
                   label={t('auth.enterCode')}
                   value={code}
@@ -75,7 +74,7 @@ export default function LoginScreen() {
                   keyboardType="number-pad"
                   placeholder="123456"
                 />
-              </Animated.View>
+              </View>
             )}
             
             {step === 'email' ? (
@@ -97,7 +96,7 @@ export default function LoginScreen() {
               {t('auth.signUp')}
             </Button>
           </View>
-        </Animated.View>
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );

@@ -13,7 +13,6 @@ import { useUIStore } from '@/store/ui';
 import { Plus, BookOpen, Settings, Search, X } from 'lucide-react-native';
 import { hapticLight } from '@/services/haptics';
 import { useState, useMemo } from 'react';
-import Animated, { FadeIn } from 'react-native-reanimated';
 
 const GROUP_LABELS: Record<ConversationGroup['key'], string> = {
   today: 'sidebar.today',
@@ -82,7 +81,7 @@ export function Sidebar() {
           </View>
           
           {searchOpen && (
-            <Animated.View entering={FadeIn.duration(200)} style={[styles.searchBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <View  style={[styles.searchBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
               <TextInput
                 value={searchQuery}
                 onChangeText={setSearchQuery}
@@ -91,7 +90,7 @@ export function Sidebar() {
                 style={[styles.searchInput, { color: colors.text }]}
                 autoFocus
               />
-            </Animated.View>
+            </View>
           )}
 
           <Pressable 
