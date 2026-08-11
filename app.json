@@ -1,22 +1,22 @@
 {
   "expo": {
-    "name": ".",
-    "slug": ".",
+    "name": "Soffia AI",
+    "slug": "soffia-ai",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "expotemplate",
+    "scheme": "soffiaai",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.soffia.ai"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0B0D0F"
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.soffia.ai"
     },
     "web": {
       "bundler": "metro",
@@ -25,18 +25,18 @@
     },
     "plugins": [
       "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
-        }
-      ]
+      "expo-font",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "deb890d5-a2aa-413e-a203-c5b853dc9970"
+      }
+    },
+    "owner": "ulugbekeshnazarov409"
   }
 }
